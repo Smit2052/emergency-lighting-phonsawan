@@ -1,0 +1,13 @@
+# Environment variables (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Vercel local metadata
+.vercel
+
+# Dependencies & OS files
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

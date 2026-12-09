@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบฟอร์มการตรวจสอบ EMERGENCY LIGHTING • โรงพยาบาลโพนสวรรค์</title>
+    <meta name="description" content="แบบฟอร์มส่งรายงานการตรวจสอบไฟฉุกเฉิน (Emergency Lighting) โรงพยาบาลโพนสวรรค์">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f59e0b'%3E%3Cpath d='M14.615 1.595a.75.75 0 01.359.852L12.982 9.75h7.268a.75.75 0 01.548 1.262l-10.5 11.25a.75.75 0 01-1.272-.71l1.992-7.302H3.75a.75.75 0 01-.548-1.262l10.5-11.25a.75.75 0 01.913-.143z'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sarabun & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* สไตล์ปุ่ม Radio ขนาดใหญ่สำหรับมือถือ */
+        .radio-option input[type="radio"]:checked + .btn-normal {
+            background-color: #ecfdf5;
+            border-color: #10b981;
+            color: #047857;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+        }
+        .radio-option input[type="radio"]:checked + .btn-normal .icon-box {
+            background-color: #10b981;
+            color: #ffffff;
+            border-color: #10b981;
+        }
+
+        .radio-option input[type="radio"]:checked + .btn-abnormal {
+            background-color: #fef2f2;
+            border-color: #ef4444;
+            color: #b91c1c;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22);
+        }
+        .radio-option input[type="radio"]:checked + .btn-abnormal .icon-box {
+            background-color: #ef4444;
+            color: #ffffff;
+            border-color: #ef4444;
+        }
+
+        .radio-option input[type="radio"]:focus-visible + div {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
+
+        /* แอนิเมชัน Toast */
+        .toast-enter {
+            transform: translateY(0) !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+
+        /* ซ่อน Honeypot Field จากผู้ใช้จริง */
+        .hp-field {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header / Banner ด้านบน -->
+    <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-blue-800 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-2xl mx-auto px-4 py-4 sm:py-5">
+            <div class="flex items-start sm:items-center gap-3.5">
+                <div class="shrink-0 w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shadow-inner">
+                    <!-- ไอคอนไฟฉุกเฉิน -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-amber-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M14.615 1.595a.75.75 0 01.359.852L12.982 9.75h7.268a.75.75 0 01.548 1.262l-10.5 11.25a.75.75 0 01-1.272-.71l1.992-7.302H3.75a.75.75 0 01-.548-1.262l10.5-11.25a.75.75 0 01.913-.143z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <h1 class="font-bold text-base sm:text-xl tracking-tight leading-snug">
+                        แบบฟอร์มการตรวจสอบ EMERGENCY LIGHTING
+                    </h1>
+                    <p class="text-blue-200 text-xs sm:text-sm mt-0.5 leading-relaxed">
+                        โรงพยาบาลโพนสวรรค์ • ระบบส่งรายงานผลการตรวจสอบไฟฉุกเฉิน
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- เนื้อหาหลัก (Single-column centered layout, max-w-2xl, Write-Only) -->
+    <main class="flex-1 w-full max-w-2xl mx-auto px-3 sm:px-4 py-5 sm:py-8">
+        <form id="inspectionForm" class="space-y-5" novalidate>
+
+            <!-- Honeypot Field (Anti-Spam สำหรับดักจับบอท) -->
+            <div class="hp-field" aria-hidden="true">
+                <label for="website_url">ไม่ต้องกรอกข้อมูลในช่องนี้</label>
+                <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off" value="">
+            </div>
+
+            <!-- ส่วนที่ 1: ข้อมูลทั่วไปและจุดติดตั้งไฟฉุกเฉิน -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="bg-slate-50/80 border-b border-slate-100 px-5 py-3.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-2 h-5 rounded-full bg-blue-800 shrink-0"></span>
+                        <h2 class="font-semibold text-slate-800 text-base truncate">ข้อมูลทั่วไปและจุดติดตั้งไฟฉุกเฉิน</h2>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        พร้อมบันทึก
+                    </span>
+                </div>
+
+                <div class="p-4 sm:p-5 space-y-5">
+                    <!-- วันที่ตรวจสอบ และ ผู้ตรวจสอบ -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="inspection_date" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                วันที่ตรวจสอบ <span class="text-red-500">*</span>
+                            </label>
+                            <input
+                                type="date"
+                                id="inspection_date"
+                                name="inspection_date"
+                                required
+                                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-slate-800 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-all"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="inspector_name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                ผู้ตรวจสอบ <span class="text-red-500">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="inspector_name"
+                                name="inspector_name"
+                                required
+                                maxlength="100"
+                                autocomplete="name"
+                                placeholder="ระบุชื่อ-นามสกุลผู้ตรวจสอบ"
+                                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-slate-800 text-sm sm:text-base placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-all"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- จุดติดตั้งไฟฉุกเฉิน (เน้นกรอบชัดเจน + ปุ่มล้างข้อความ + Quick-Select Chips) -->
+                    <div id="locationBox" class="rounded-2xl bg-blue-50/75 border-2 border-blue-200 p-4 sm:p-5 transition-all focus-within:border-blue-600 focus-within:bg-blue-50">
+                        <label for="location" class="flex items-center gap-2 text-sm sm:text-base font-bold text-blue-950 mb-2">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-800 text-white shadow-sm shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                            <span>จุดติดตั้งไฟฉุกเฉิน <span class="text-red-600">*</span></span>
+                        </label>
+
+                        <div class="relative">
+                            <input
+                                type="text"
+                                id="location"
+                                name="location"
+                                required
+                                maxlength="150"
+                                placeholder="เช่น ห้องฉุกเฉิน (ER) หน้าประตูทางเข้า, ทางเดินชั้น 2"
+                                class="w-full rounded-xl border border-blue-300 bg-white pl-4 pr-11 py-3 text-slate-900 text-sm sm:text-base font-medium placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 shadow-sm transition-all"
+                            >
+                            <!-- ปุ่มล้างข้อความจุดติดตั้ง -->
+                            <button
+                                type="button"
+                                id="clearLocationBtn"
+                                title="ล้างข้อความ"
+                                aria-label="ล้างข้อความจุดติดตั้ง"
+                                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Quick-Select Chips สำหรับแตะเติมข้อความด่วนบนมือถือ -->
+                        <div class="mt-3">
+                            <p class="text-xs font-medium text-blue-900/80 mb-2 flex items-center gap-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                                เลือกพื้นที่ด่วน (แตะเพื่อเติมข้อความ หรือพิมพ์รายละเอียดเพิ่มเติมได้):
+                            </p>
+                            <div id="locationChips" class="flex flex-wrap gap-2">
+                                <!-- ปุ่ม Quick-Select Chips ถูกสร้างโดย JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ส่วนที่ 2: รายการอุปกรณ์และเกณฑ์ที่ใช้ตรวจสอบ 5 ข้อ -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="bg-slate-50/80 border-b border-slate-100 px-5 py-3.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-2 h-5 rounded-full bg-blue-800 shrink-0"></span>
+                        <h2 class="font-semibold text-slate-800 text-base truncate">รายการอุปกรณ์และเกณฑ์ที่ใช้ตรวจสอบ</h2>
+                    </div>
+                    <span id="progressBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-100 shrink-0">
+                        0 / 5
+                    </span>
+                </div>
+
+                <div id="criteriaContainer" class="p-4 sm:p-5 space-y-4">
+                    <!-- รายการทั้ง 5 ข้อถูกสร้างโดย JavaScript -->
+                </div>
+            </section>
+
+            <!-- ส่วนที่ 3: ความคิดเห็นเพิ่มเติม -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <label for="remarks" class="block text-sm sm:text-base font-semibold text-slate-800">
+                            ความคิดเห็นเพิ่มเติม / อาการชำรุด <span class="text-slate-400 font-normal text-sm">(ถ้ามี)</span>
+                        </label>
+                        <span id="remarksCounter" class="text-xs text-slate-400 tabular-nums">0 / 500</span>
+                    </div>
+                    <textarea
+                        id="remarks"
+                        name="remarks"
+                        rows="3"
+                        maxlength="500"
+                        placeholder="ระบุรายละเอียดอาการชำรุด หมายเหตุ หรือข้อเสนอแนะเพิ่มเติมสำหรับฝ่ายซ่อมบำรุง..."
+                        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 text-sm sm:text-base placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-all resize-y"
+                    ></textarea>
+                </div>
+            </section>
+
+            <!-- ปุ่มบันทึกผลการตรวจสอบ -->
+            <div class="pt-1 pb-6">
+                <button
+                    type="submit"
+                    id="submitBtn"
+                    class="w-full bg-blue-800 hover:bg-blue-900 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                    </svg>
+                    <span>บันทึกผลการตรวจสอบ</span>
+                </button>
+                <p class="text-center text-xs text-slate-500 mt-3 leading-relaxed">
+                    หลังบันทึกสำเร็จ ระบบจะคงค่าวันที่ตรวจสอบและชื่อผู้ตรวจสอบไว้ เพื่อเดินตรวจจุดถัดไปได้ทันที
+                </p>
+            </div>
+        </form>
+    </main>
+
+    <footer class="max-w-2xl w-full mx-auto px-4 pb-6 text-center text-xs text-slate-400">
+        โรงพยาบาลโพนสวรรค์ • ระบบบันทึกแบบส่งรายงานอย่างเดียว (Write-Only)
+    </footer>
+
+    <!-- Toast Notification (แทนการใช้ alert) -->
+    <div
+        id="toast"
+        role="status"
+        aria-live="polite"
+        class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 border-l-4 border-l-emerald-500 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 z-50"
+    >
+        <div class="p-4 flex items-start gap-3">
+            <div id="toastIcon" class="shrink-0 mt-0.5 text-emerald-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+                <h3 id="toastTitle" class="font-bold text-slate-900 text-sm sm:text-base">บันทึกข้อมูลสำเร็จ</h3>
+                <p id="toastMessage" class="text-xs sm:text-sm text-slate-600 mt-0.5 break-words leading-relaxed"></p>
+            </div>
+            <button type="button" id="closeToastBtn" class="shrink-0 text-slate-400 hover:text-slate-600 p-1 rounded-lg transition-colors" aria-label="ปิดการแจ้งเตือน">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =========================================================================
+            // 1. ค่าคงที่และรายการประเมินตามมาตรฐานโรงพยาบาลโพนสวรรค์
+            // =========================================================================
+            const QUICK_LOCATIONS = [
+                "แผนกผู้ป่วยนอก (OPD)",
+                "ห้องฉุกเฉิน (ER)",
+                "หอผู้ป่วยใน (IPD)",
+                "ห้องคลอด/ห้องผ่าตัด",
+                "ห้องยา/การเงิน",
+                "อาคารบริหาร/สำนักงาน",
+                "ทางเดิน/บันไดหนีไฟ"
+            ];
+
+            const CRITERIA_LIST = [
+                {
+                    field: "wire",
+                    title: "สายไฟ",
+                    criteria: "สภาพสมบูรณ์, ไม่แตกร้าวหรือชำรุด"
+                },
+                {
+                    field: "indicator_light",
+                    title: "สัญญาณไฟ",
+                    criteria: "ติดตลอดเวลา, ไม่แตกร้าวหรือชำรุด"
+                },
+                {
+                    field: "position",
+                    title: "ตำแหน่งที่ตั้ง",
+                    criteria: "อยู่ในตำแหน่ง, ยึดติดแน่น"
+                },
+                {
+                    field: "power_switch",
+                    title: "สวิตซ์ไฟฟ้า",
+                    criteria: "อยู่ในตำแหน่ง OFF"
+                },
+                {
+                    field: "test_result",
+                    title: "ทดสอบ",
+                    criteria: "ถอดปลั๊ก, ไฟฟ้าติด"
+                }
+            ];
+
+            const ALLOWED_STATUSES = new Set(["ปกติ", "ไม่ปกติ"]);
+            let toastTimer = null;
+            let isSubmitting = false;
+
+            // =========================================================================
+            // 2. Helper Functions
+            // =========================================================================
+
+            /**
+             * คืนค่าวันที่ปัจจุบันในรูปแบบ YYYY-MM-DD ตามเวลาประเทศไทย (Asia/Bangkok)
+             */
+            function getTodayThailandDate() {
+                try {
+                    const formatted = new Intl.DateTimeFormat("en-CA", {
+                        timeZone: "Asia/Bangkok",
+                        year: "numeric",
+                        month: "2-digit",
+                        day: "2-digit"
+                    }).format(new Date());
+                    if (/^\d{4}-\d{2}-\d{2}$/.test(formatted)) {
+                        return formatted;
+                    }
+                } catch (_) {
+                    // Fallback กรณีสภาพแวดล้อมไม่รองรับ Intl timeZone
+                }
+                const utcMs = Date.now() + 7 * 60 * 60 * 1000;
+                const thDate = new Date(utcMs);
+                const y = thDate.getUTCFullYear();
+                const m = String(thDate.getUTCMonth() + 1).padStart(2, "0");
+                const d = String(thDate.getUTCDate()).padStart(2, "0");
+                return `${y}-${m}-${d}`;
+            }
+
+            function isValidIsoDate(dateStr) {
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+                const [y, m, d] = dateStr.split("-").map(Number);
+                if (y < 2020 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+                const dt = new Date(Date.UTC(y, m - 1, d));
+                return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+            }
+
+            // =========================================================================
+            // 3. การสร้าง UI (Quick-Select Chips & รายการตรวจ 5 ข้อ)
+            // =========================================================================
+            function renderLocationChips() {
+                const chipsContainer = document.getElementById("locationChips");
+                const locationInput = document.getElementById("location");
+                const clearBtn = document.getElementById("clearLocationBtn");
+
+                function updateClearButton() {
+                    if (locationInput.value.trim().length > 0) {
+                        clearBtn.classList.remove("hidden");
+                    } else {
+                        clearBtn.classList.add("hidden");
+                    }
+                }
+
+                chipsContainer.textContent = "";
+                QUICK_LOCATIONS.forEach((label) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.dataset.location = label;
+                    btn.className = "location-chip inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-blue-900 border border-blue-200 hover:bg-blue-800 hover:text-white hover:border-blue-800 active:scale-95 shadow-sm transition-all cursor-pointer select-none";
+
+                    const plusSpan = document.createElement("span");
+                    plusSpan.className = "opacity-70";
+                    plusSpan.textContent = "+";
+
+                    const textSpan = document.createElement("span");
+                    textSpan.textContent = label;
+
+                    btn.appendChild(plusSpan);
+                    btn.appendChild(textSpan);
+                    chipsContainer.appendChild(btn);
+                });
+
+                chipsContainer.addEventListener("click", (e) => {
+                    const chip = e.target.closest(".location-chip");
+                    if (!chip) return;
+
+                    const text = chip.dataset.location || "";
+                    const current = locationInput.value.trim();
+
+                    if (!current) {
+                        locationInput.value = text;
+                    } else if (!current.includes(text)) {
+                        const combined = `${current} ${text}`;
+                        locationInput.value = combined.slice(0, 150);
+                    }
+
+                    locationInput.focus();
+                    updateClearButton();
+                });
+
+                locationInput.addEventListener("input", updateClearButton);
+
+                clearBtn.addEventListener("click", () => {
+                    locationInput.value = "";
+                    locationInput.focus();
+                    updateClearButton();
+                });
+            }
+
+            function renderCriteriaCards() {
+                const container = document.getElementById("criteriaContainer");
+                container.innerHTML = CRITERIA_LIST.map((item, idx) => `
+                    <div class="criteria-card rounded-xl border border-slate-200 bg-slate-50/40 p-4 transition-all" data-field="${item.field}">
+                        <div class="flex items-start gap-3 mb-3.5">
+                            <span class="shrink-0 w-7 h-7 rounded-lg bg-blue-900 text-white font-bold text-sm flex items-center justify-center shadow-sm">
+                                ${idx + 1}
+                            </span>
+                            <div class="min-w-0">
+                                <h3 class="font-bold text-slate-800 text-base leading-snug">
+                                    ${item.title} <span class="text-red-500">*</span>
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                                    เกณฑ์: ${item.criteria}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="radio-option cursor-pointer select-none">
+                                <input type="radio" name="${item.field}" value="ปกติ" class="sr-only" required>
+                                <div class="btn-normal flex items-center justify-center gap-2 py-3.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-semibold text-sm sm:text-base hover:border-emerald-300 transition-all">
+                                    <span class="icon-box w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                            <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                                        </svg>
+                                    </span>
+                                    <span>ปกติ</span>
+                                </div>
+                            </label>
+
+                            <label class="radio-option cursor-pointer select-none">
+                                <input type="radio" name="${item.field}" value="ไม่ปกติ" class="sr-only">
+                                <div class="btn-abnormal flex items-center justify-center gap-2 py-3.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-semibold text-sm sm:text-base hover:border-red-300 transition-all">
+                                    <span class="icon-box w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                            <path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                                        </svg>
+                                    </span>
+                                    <span>ไม่ปกติ</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                `).join("");
+
+                container.addEventListener("change", (e) => {
+                    if (e.target.type === "radio") {
+                        const card = e.target.closest(".criteria-card");
+                        if (card) {
+                            card.classList.remove("border-red-400", "bg-red-50/40", "ring-2", "ring-red-200");
+                            card.classList.add("border-slate-200", "bg-slate-50/40");
+                        }
+                        updateProgressBadge();
+                    }
+                });
+            }
+
+            function updateProgressBadge() {
+                const badge = document.getElementById("progressBadge");
+                let checkedCount = 0;
+                CRITERIA_LIST.forEach((item) => {
+                    if (document.querySelector(`input[name="${item.field}"]:checked`)) {
+                        checkedCount++;
+                    }
+                });
+
+                badge.textContent = `${checkedCount} / ${CRITERIA_LIST.length}`;
+                if (checkedCount === CRITERIA_LIST.length) {
+                    badge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0";
+                } else {
+                    badge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-100 shrink-0";
+                }
+            }
+
+            function updateRemarksCounter() {
+                const remarksInput = document.getElementById("remarks");
+                const counter = document.getElementById("remarksCounter");
+                counter.textContent = `${remarksInput.value.length} / 500`;
+            }
+
+            // =========================================================================
+            // 4. ระบบแจ้งเตือน Toast Notification (แทนการใช้ alert)
+            // =========================================================================
+            function showToast(title, message, type = "success") {
+                const toast = document.getElementById("toast");
+                const toastTitle = document.getElementById("toastTitle");
+                const toastMessage = document.getElementById("toastMessage");
+                const toastIcon = document.getElementById("toastIcon");
+
+                if (toastTimer) clearTimeout(toastTimer);
+
+                // ใช้ textContent เสมอเพื่อป้องกัน XSS
+                toastTitle.textContent = title;
+                toastMessage.textContent = message;
+
+                toast.classList.remove("border-l-emerald-500", "border-l-red-500", "border-l-amber-500");
+
+                if (type === "error") {
+                    toast.classList.add("border-l-red-500");
+                    toastTitle.className = "font-bold text-red-700 text-sm sm:text-base";
+                    toastIcon.innerHTML = `
+                        <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    `;
+                } else if (type === "warning") {
+                    toast.classList.add("border-l-amber-500");
+                    toastTitle.className = "font-bold text-amber-700 text-sm sm:text-base";
+                    toastIcon.innerHTML = `
+                        <svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    `;
+                } else {
+                    toast.classList.add("border-l-emerald-500");
+                    toastTitle.className = "font-bold text-emerald-700 text-sm sm:text-base";
+                    toastIcon.innerHTML = `
+                        <svg class="w-6 h-6 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    `;
+                }
+
+                toast.classList.add("toast-enter");
+
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove("toast-enter");
+                }, 5000);
+            }
+
+            function hideToast() {
+                const toast = document.getElementById("toast");
+                if (toastTimer) clearTimeout(toastTimer);
+                toast.classList.remove("toast-enter");
+            }
+
+            // =========================================================================
+            // 5. การตรวจสอบความถูกต้องและส่งข้อมูลผ่าน Vercel Serverless Proxy (/api/submit)
+            // =========================================================================
+            function setupFormSubmit() {
+                const form = document.getElementById("inspectionForm");
+                const submitBtn = document.getElementById("submitBtn");
+                const defaultBtnHtml = submitBtn.innerHTML;
+
+                form.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    if (isSubmitting) return;
+
+                    const dateInput = document.getElementById("inspection_date");
+                    const inspectorInput = document.getElementById("inspector_name");
+                    const locationInput = document.getElementById("location");
+                    const remarksInput = document.getElementById("remarks");
+                    const honeypotInput = document.getElementById("website_url");
+
+                    const inspection_date = dateInput.value.trim();
+                    const inspector_name = inspectorInput.value.trim();
+                    const location = locationInput.value.trim();
+                    const remarks = remarksInput.value.trim();
+                    const website_url = honeypotInput.value;
+
+                    // ตรวจสอบข้อมูลทั่วไป (Client-Side Validation)
+                    if (!inspection_date || !isValidIsoDate(inspection_date)) {
+                        showToast("กรุณาระบุวันที่ตรวจสอบให้ถูกต้อง", "โปรดเลือกวัน เดือน ปี ที่ดำเนินการตรวจสอบ", "warning");
+                        dateInput.focus();
+                        return;
+                    }
+                    if (!inspector_name || inspector_name.length > 100) {
+                        showToast("กรุณาระบุชื่อผู้ตรวจสอบ", "โปรดกรอกชื่อผู้ตรวจสอบ (ไม่เกิน 100 ตัวอักษร)", "warning");
+                        inspectorInput.focus();
+                        return;
+                    }
+                    if (!location || location.length > 150) {
+                        showToast("กรุณาระบุจุดติดตั้งไฟฉุกเฉิน", "โปรดกรอกจุดติดตั้งหรือเลือกจากปุ่มพื้นที่ด่วน (ไม่เกิน 150 ตัวอักษร)", "warning");
+                        locationInput.focus();
+                        locationInput.scrollIntoView({ behavior: "smooth", block: "center" });
+                        return;
+                    }
+                    if (remarks.length > 500) {
+                        showToast("ความคิดเห็นเพิ่มเติมยาวเกินกำหนด", "กรุณาระบุความคิดเห็นเพิ่มเติมไม่เกิน 500 ตัวอักษร", "warning");
+                        remarksInput.focus();
+                        return;
+                    }
+
+                    // ตรวจสอบรายการประเมินทั้ง 5 ข้อ
+                    const evaluationResults = {};
+                    let firstMissingCard = null;
+                    let missingCount = 0;
+
+                    CRITERIA_LIST.forEach((item) => {
+                        const selected = document.querySelector(`input[name="${item.field}"]:checked`);
+                        const card = document.querySelector(`.criteria-card[data-field="${item.field}"]`);
+
+                        if (!selected || !ALLOWED_STATUSES.has(selected.value)) {
+                            missingCount++;
+                            if (!firstMissingCard) firstMissingCard = card;
+                            if (card) {
+                                card.classList.remove("border-slate-200", "bg-slate-50/40");
+                                card.classList.add("border-red-400", "bg-red-50/40", "ring-2", "ring-red-200");
+                            }
+                        } else {
+                            evaluationResults[item.field] = selected.value;
+                        }
+                    });
+
+                    if (missingCount > 0) {
+                        showToast(
+                            "ประเมินรายการไม่ครบถ้วน",
+                            `กรุณาเลือกสถานะ "ปกติ" หรือ "ไม่ปกติ" ให้ครบทั้ง 5 รายการ (ยังขาดอีก ${missingCount} รายการ)`,
+                            "warning"
+                        );
+                        if (firstMissingCard) {
+                            firstMissingCard.scrollIntoView({ behavior: "smooth", block: "center" });
+                        }
+                        return;
+                    }
+
+                    const payload = {
+                        inspection_date,
+                        inspector_name,
+                        location,
+                        wire: evaluationResults.wire,
+                        indicator_light: evaluationResults.indicator_light,
+                        position: evaluationResults.position,
+                        power_switch: evaluationResults.power_switch,
+                        test_result: evaluationResults.test_result,
+                        remarks,
+                        website_url
+                    };
+
+                    try {
+                        isSubmitting = true;
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = `
+                            <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <span>กำลังบันทึกผลการตรวจสอบ...</span>
+                        `;
+
+                        const response = await fetch("/api/submit", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify(payload)
+                        });
+
+                        let result = null;
+                        try {
+                            result = await response.json();
+                        } catch (_) {
+                            result = null;
+                        }
+
+                        if (!response.ok || !result || result.ok !== true) {
+                            const errMsg = (result && result.message)
+                                ? result.message
+                                : `บันทึกไม่สำเร็จ (รหัสข้อผิดพลาด ${response.status}) กรุณาลองใหม่อีกครั้ง`;
+                            showToast("ไม่สามารถบันทึกข้อมูลได้", errMsg, "error");
+                            return;
+                        }
+
+                        const statusSummary = result.overall_status ? ` (${result.overall_status})` : "";
+                        showToast(
+                            "บันทึกผลการตรวจสอบสำเร็จ",
+                            `บันทึกจุดติดตั้ง "${location}"${statusSummary} เรียบร้อยแล้ว พร้อมตรวจจุดถัดไป`,
+                            "success"
+                        );
+
+                        // Continuous Inspection UX:
+                        // รีเซ็ตเฉพาะ จุดติดตั้ง, รายการประเมิน 5 ข้อ และ ความคิดเห็นเพิ่มเติม
+                        // คงค่า วันที่ตรวจสอบ และ ผู้ตรวจสอบ ไว้เหมือนเดิม
+                        locationInput.value = "";
+                        document.getElementById("clearLocationBtn").classList.add("hidden");
+                        remarksInput.value = "";
+                        updateRemarksCounter();
+
+                        CRITERIA_LIST.forEach((item) => {
+                            const radios = document.querySelectorAll(`input[name="${item.field}"]`);
+                            radios.forEach((r) => { r.checked = false; });
+                        });
+                        updateProgressBadge();
+
+                        document.getElementById("locationBox").scrollIntoView({ behavior: "smooth", block: "center" });
+                    } catch (_) {
+                        showToast(
+                            "การเชื่อมต่อขัดข้อง",
+                            "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง",
+                            "error"
+                        );
+                    } finally {
+                        isSubmitting = false;
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = defaultBtnHtml;
+                    }
+                });
+            }
+
+            // =========================================================================
+            // 6. เริ่มต้นการทำงาน
+            // =========================================================================
+            window.addEventListener("DOMContentLoaded", () => {
+                document.getElementById("inspection_date").value = getTodayThailandDate();
+                renderLocationChips();
+                renderCriteriaCards();
+                setupFormSubmit();
+
+                document.getElementById("remarks").addEventListener("input", updateRemarksCounter);
+                document.getElementById("closeToastBtn").addEventListener("click", hideToast);
+            });
+        })();
+    </script>
+</body>
+</html>
